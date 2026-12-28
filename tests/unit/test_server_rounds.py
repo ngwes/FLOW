@@ -345,14 +345,15 @@ def test_zero_sample_metric_key_does_not_break_aggregation(tmp_path: Path) -> No
         a, b = FakeNode(client, orch, "a"), FakeNode(client, orch, "b")
         a.register()
         b.register()
+        # The round opens as soon as a is registered, so b may not be expected in it: b submits
+        # first (accepted either way), and a, always expected, closes the round.
         a.wait_assignment(1)
-        b.wait_assignment(1)
+        good_b = b.submit(1, delta=2.0, num_samples=2, metrics={"loss": 0.4}).json()
+        assert good_b["accepted"] is True
         # a reports a key nobody else does: weighting it by zero samples would
         # divide by zero inside aggregate_metrics and kill the round-loop task.
         zero_a = a.submit(1, delta=1.0, num_samples=0, metrics={"loss": 0.5, "only_a": 1.0}).json()
         assert zero_a["accepted"] is True
-        good_b = b.submit(1, delta=2.0, num_samples=2, metrics={"loss": 0.4}).json()
-        assert good_b["accepted"] is True
         assert until(lambda: orch.state.status == "finished")
         line = round_lines(orch)[0]
         assert line["void"] is False
