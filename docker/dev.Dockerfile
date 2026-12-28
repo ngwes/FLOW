@@ -5,7 +5,7 @@
 # every machine (and CI, if we ever want it) the same environment. Dependencies
 # are installed here directly rather than from pyproject.toml so the image can
 # be built before the project skeleton exists.
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8
 
