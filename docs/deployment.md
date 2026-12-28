@@ -34,7 +34,7 @@ Checklist:
 
 ```bash
 # CPU-only machines (also what CI runs):
-FLAW_NODE_BASE=python:3.11-slim FLAW_NODE_TORCH_INDEX=https://download.pytorch.org/whl/cpu docker compose up --build -d
+FLAW_NODE_BASE=python:3.15-slim FLAW_NODE_TORCH_INDEX=https://download.pytorch.org/whl/cpu docker compose up --build -d
 
 # GPU machines: pin one GPU per node in docker-compose.gpu.yml first
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build -d

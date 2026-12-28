@@ -19,7 +19,7 @@ def test_node_dockerfile_pins_base_and_entrypoint() -> None:
 
 def test_orchestrator_dockerfile_is_cpu_only() -> None:
     text = (ROOT / "docker" / "orchestrator.Dockerfile").read_text(encoding="utf-8")
-    assert "FROM python:3.11-slim" in text
+    assert "FROM python:3.15-slim" in text
     assert "download.pytorch.org/whl/cpu" in text
     assert "torchvision" in text
     assert "HEALTHCHECK" in text and "/status" in text

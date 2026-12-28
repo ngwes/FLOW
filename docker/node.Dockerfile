@@ -1,6 +1,6 @@
 # GPU training node. Build for CUDA (default) or CPU-only (CI, no NVIDIA):
 #   docker build -f docker/node.Dockerfile -t flaw-node:0.2.0 .
-#   docker build -f docker/node.Dockerfile --build-arg FLAW_BASE=python:3.11-slim \
+#   docker build -f docker/node.Dockerfile --build-arg FLAW_BASE=python:3.15-slim \
 #     --build-arg FLAW_TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu -t flaw-node:cpu .
 # (pytorch/pytorch ships CUDA tags only; there is no :...-cpu base to point at.)
 ARG FLAW_BASE=pytorch/pytorch:2.4.0-cuda12.1-cudnn9-runtime
@@ -11,7 +11,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Optional CPU-only torch, used together with FLAW_BASE=python:3.11-slim.
+# Optional CPU-only torch, used together with FLAW_BASE=python:3.15-slim.
 # Empty (default) = keep the torch that came in the base image.
 ARG FLAW_TORCH_INDEX_URL=
 RUN if [ -n "$FLAW_TORCH_INDEX_URL" ]; then \
