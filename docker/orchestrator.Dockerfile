@@ -1,6 +1,6 @@
 # Orchestrator: CPU-only on purpose — it aggregates weights and (optionally)
 # runs the central test-set evaluation; training happens on the nodes.
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
